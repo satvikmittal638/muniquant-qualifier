@@ -4,6 +4,10 @@
 
 [Bot](my_bot.py) · [Replay](backtest.py) · [Friday stress test](friday_stress.py) · [Blend comparison](blend_check.py)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-24** · +3.69% return · Sharpe 5.01 · 76 completed trades
+
+The session earned $36,888.50.
+
 ## Strategy
 
 At Thursday’s closing tick, target −1 for Friday if any negative after-close PHYSICAL_DEMAND item is present. Otherwise target +4 on a confirmed opening release. If the release is missing, avoid the long. Hold through Friday and recompute for Monday.
@@ -13,8 +17,6 @@ On other days, average two forecasts. One combines demand conditional on the dir
 ## Evidence and limits
 
 The 0.90 demand-pressure threshold belongs to an older model. The Friday rule tests presence. In the post-session comparison the blend replay returned +3.72% against +1.07% for the version before the Friday rule. All candidate replays share one path. The blend alone placed orders and the replay overstated its profit by $272.17.
-
-**Simulator result** · Profit was $36,888.50 (+3.69%) with annualized Sharpe 5.01 and 76 completed trades.
 
 ## Offline review
 

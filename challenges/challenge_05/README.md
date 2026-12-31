@@ -4,6 +4,10 @@
 
 [Policy](lab/extensions/priority.py) · [Opening score](lab/policy.py) · [Runner](lab/my_bot.py) · [Replication](lab/extensions/replicate.py) · [Verification](lab/extensions/verify.py) · [Robustness](lab/extensions/robust.py)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-20** · +0.32% return · Sharpe 0.62 · 58 completed trades
+
+Ending equity was $1,003,228.75.
+
 ## Strategy
 
 The recorded release enabled prefer_quiet50. Use the first nonzero target in this order.
@@ -17,8 +21,6 @@ A zero target means flat. Each new opening batch resets the headline state.
 ## Evidence and limits
 
 The frozen pair_high baseline includes twice the signed SUPPLY_DISRUPTION strength in its inventory score and failed its doubled-fee check. The later priority rule had a pooled scaled Sharpe of 2.46 across three recent replays versus 2.23 for inventory alone. These were inspected windows. Check the one-hour entry with realistic delays and remember that a missing headline can also indicate a feed problem.
-
-**Simulator result** · Ending equity was $1,003,228.75 (+0.32%), with reported Sharpe 0.62 and 58 trades.
 
 ## Offline review
 

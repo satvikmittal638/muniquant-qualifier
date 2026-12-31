@@ -4,6 +4,10 @@
 
 [Features and controller](bot/features_live.py) · [Training](bot/train_and_verify.py) · [Runner](bot/run_bot.py)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-17** · +1.45% return · Sharpe 1.85 · 33 completed trades
+
+The history ends on December 16. The archived runner defaults to December 21, so the December 17 team result cannot be attributed to this v4 implementation from the available records.
+
 ## Strategy
 
 The target is the next 12 trading bars’ return from the current open. The v4 code combines two ridge regressions and an elastic net. Two models use state estimates from Kalman filters, cumulative changes and volatility mixtures. The third uses entropy and frequency features. All three also see momentum, distance from moving averages, inventory and geopolitics news, opening news and statistics of similar historical observations.

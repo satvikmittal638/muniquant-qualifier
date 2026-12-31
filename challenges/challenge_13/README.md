@@ -4,6 +4,10 @@
 
 [LiveStrategy](my_bot.py) · [Parent replay](backtest.py) · [Deployment study](research/deployment.py) · [Signal tests](research/links.py) · [Rebuild script](research/rebuild.sh)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-28** · +1.21% return · Sharpe 2.23 · 47 completed trades
+
+Ending equity was $1,012,090.
+
 ## Strategy
 
 On Monday and Tuesday fade the three-day log return by one lot when its magnitude exceeds 0.75 × √3 times the prior 20 daily returns’ sample standard deviation. Stay flat inside the band.
@@ -15,8 +19,6 @@ A separate detector starts off and scores completed Tuesdays against an older mo
 ## Evidence and limits
 
 Eight of nine nonoverlapping replays were profitable. The detector activated in the first six and stayed off in the last three. Resetting its state at each window matters. The default backtest runs the earlier parent strategy. Use the deployment study to evaluate Link C specifically.
-
-**Simulator result** · Ending equity was $1,012,090 (+1.21%) with Sharpe 2.23 and 47 completed trades.
 
 ## Offline review
 

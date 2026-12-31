@@ -4,6 +4,10 @@
 
 [Rule catalog](../../harness/strategies/__init__.py) · [Signal calculation](../../harness/strategy.py) · [Portfolio](../../harness/portfolio.py) · [Validation](../../harness/validate.py) · [Parameters](../../harness/qualifier.toml)
 
+**[Team result](../../README.md#recorded-simulator-results) · Practice (unscored)** · +5.70% return · Sharpe 2.09 · 79 completed trades
+
+The practice result is excluded from the scored totals.
+
 ## Strategy
 
 The unnumbered download is the practice market. The harness uses it to compare candidate rules with simple controls. The default short search evaluates four independent signals.
@@ -19,7 +23,7 @@ The shock threshold is calibrated by hour on training observations. The default 
 
 ## Evidence and limits
 
-The full search adds delayed headlines, calendar effects, trend pullbacks and downside filters. The controls include no trade, simple sentiment, continuation and reversal. The selection process uses purging, resampling and cost checks. A successful harness test demonstrates implementation behavior. It gives no evidence of a scored practice result.
+The full search adds delayed headlines, calendar effects, trend pullbacks and downside filters. The controls include no trade, simple sentiment, continuation and reversal. The selection process uses purging, resampling and cost checks.
 
 ## Offline review
 

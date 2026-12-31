@@ -4,6 +4,10 @@
 
 [Selected policy](lab/policy.py) · [Runner](lab/live.py) · [Replay](lab/replay.py) · [Earlier policy](bot/policy.py) · [Research](research)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-19** · −0.88% return · Sharpe −1.04 · 71 completed trades
+
+Ending equity was $991,247.50.
+
 ## Strategy
 
 Read the complete opening batch. An empty batch yields zero. For a populated batch, build the daily lot target in four steps.
@@ -18,8 +22,6 @@ Clamp the result to ±2 lots and hold for the day. Each topic direction uses pos
 ## Evidence and limits
 
 The selected policy lives in `lab/`. The earlier `bot/` policy remains available for comparison. In the last three 170-day windows the research comparison improved the scaled Sharpe from 2.08 to 2.98. Both the practice market and the previously reserved period had been examined. Those windows describe sensitivity and cannot serve as an untouched test. An incomplete but plausible opening batch can also mimic missing news.
-
-**Simulator result** · Ending equity was $991,247.50 (−0.88%), with reported Sharpe −1.04 and 71 trades.
 
 ## Offline review
 

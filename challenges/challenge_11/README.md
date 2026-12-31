@@ -4,6 +4,10 @@
 
 [Bot](my_bot.py) · [Replay](backtest.py) · [Uncertainty](uncertainty.py) · [News check](news_check.py) · [Research](research)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-26** · +2.13% return · Sharpe 2.64 · 22 completed trades
+
+The final account balance was $1,021,256.75.
+
 ## Strategy
 
 At 08:00, short on any positive pre-open PRODUCTION story with strength at least 0.60. Hold through the day. For consecutive qualifying days carry the short and resize. Otherwise cover at the close. The first session order must wait for the first tick.

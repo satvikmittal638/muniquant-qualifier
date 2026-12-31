@@ -4,6 +4,10 @@
 
 [Bot](my_bot.py) · [Detailed solution](SOLUTION.md) · [Profit attribution](ATTRIBUTION.md) · [Replay](backtest15.py) · [Feature search](research15.py) · [Robustness](robustness15.py)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-30** · +3.07% return · Sharpe 4.04 · 128 completed trades
+
+The session earned $30,738.50 across 296 fills. The final position was flat.
+
 ## Strategy
 
 Use the weekday target until positive INVENTORIES and TRADE_POLICY stories published between 08:00 and 11:59 on the same date both become tradable. Then replace the weekday target with the pair position through the close.
@@ -25,8 +29,6 @@ Use the weekday target until positive INVENTORIES and TRADE_POLICY stories publi
 The six-year replay returned +42.17%, dropping to +30.52% with a one-bar delay. Removing the morning pair reduced it to +28.26%. The pair contributed an estimated $15,310 during the final 137 simulator days where attribution was available. The first 33 days are unallocated. The analyst rule improved nine historical windows but the adjusted significance estimate was about 0.10 across 486 related tests. Repeated searches weaken the evidence for that addition.
 
 The research command below builds feature_screen.csv before the extended tests. The attribution script separately requires private session records.
-
-**Simulator result** · Profit was $30,738.50 (+3.07%), official Sharpe 4.04, 128 completed trades and 296 fills. The final position was flat.
 
 ## Offline review
 

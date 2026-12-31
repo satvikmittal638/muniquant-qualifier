@@ -4,6 +4,8 @@
 
 [Bot](my_bot.py) · [Replay](backtest.py) · [Sizing](sizing_checks.py) · [Execution](execution.py) · [Tests](test_bot.py)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-22** · +1.52% return · Sharpe 2.29 · 63 completed trades
+
 ## Strategy
 
 A positive intraday ANALYST_RESEARCH report sets a long target. Use the latest eligible report, with no accumulation for repeats. Positive pre-open PHYSICAL_DEMAND increases size.

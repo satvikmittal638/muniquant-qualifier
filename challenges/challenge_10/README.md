@@ -4,6 +4,10 @@
 
 [Bot](my_bot.py) · [Replay](backtest.py) · [Walk-forward](walk_forward.py) · [Scenarios](scenarios.py) · [Tests](test_bot.py)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-25** · 0.00% return · Sharpe 0.01 · 165 completed trades
+
+The website rounds returns to two decimal places, so the displayed 0.00% does not establish an exact zero-dollar profit.
+
 ## Strategy
 
 Use the largest eligible positive ENERGY_COSTS signal for one bar. Buy three lots at 08:00 or one lot intraday. Negative news contributes zero. Combine this trade with three price rules.

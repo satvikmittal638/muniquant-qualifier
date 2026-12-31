@@ -2,7 +2,7 @@
 
 A collection of trading bots, historical replays and tests for independent synthetic commodity markets. Start with a challenge below for the signal definitions, entry and exit times, position sizes, evidence, limitations and links to the implementation.
 
-[Offline setup](#offline-setup) · [Data and replay guide](docs/replay.md) · [Simulator results](#recorded-simulator-results) · [Challenge 15 solution](challenges/challenge_15/SOLUTION.md)
+[Offline setup](#offline-setup) · [Data and replay guide](docs/replay.md) · [Team results](#recorded-simulator-results) · [Challenge 15 solution](challenges/challenge_15/SOLUTION.md)
 
 ## Strategy index
 
@@ -28,20 +28,30 @@ The [challenge directory](challenges/README.md) contains one folder per round. C
 
 ## Recorded simulator results
 
-These are the completed sessions with result summaries used in the guides. Each started with $1 million. A missing round means no result is quoted here. The replays in the individual chapters use historical inputs and are reported separately.
+**Live session 1** · The team completed all 14 scored challenges and met the eight-trade threshold in every one. The qualifier website shows 11 positive returns, two losses and one round at 0.00%. Across the scored rounds, the team completed **1,083 trades** and averaged **1.81% return per round**. This is the arithmetic mean of the displayed returns. Each round started with a separate $1 million account.
 
-| Round | Net return | Reported Sharpe | Trades |
-|---|---:|---:|---:|
-| [03](challenges/challenge_03/README.md) | +1.38% | 2.04 | 43 |
-| [04](challenges/challenge_04/README.md) | −0.88% | −1.04 | 71 |
-| [05](challenges/challenge_05/README.md) | +0.32% | 0.62 | 58 |
-| [09](challenges/challenge_09/README.md) | +3.69% | 5.01 | 76 |
-| [12](challenges/challenge_12/README.md) | +3.24% | 4.01 | 86 |
-| [13](challenges/challenge_13/README.md) | +1.21% | 2.23 | 47 |
-| [14](challenges/challenge_14/README.md) | +7.94% | Unavailable | 112 |
-| [15](challenges/challenge_15/README.md) | +3.07% | 4.04 | 128 |
+[Challenge 14](challenges/challenge_14/README.md) led on both measures with **+7.94% return and 6.60 Sharpe**. It combined Tuesday geopolitics with one-hour macro news. [Challenge 09](challenges/challenge_09/README.md) had the next highest Sharpe at 5.01.
 
-Challenge 14 had the largest return in this table. Its two inputs were Tuesday geopolitics and positive intraday macro news. Challenge 9 had the highest available reported Sharpe. Each bot faced a different path, so these numbers cannot rank the strategies on equal footing.
+| Round | Website challenge date | Net return | Sharpe | Completed trades |
+|---|---|---:|---:|---:|
+| [02](challenges/challenge_02/README.md) | 2026-12-17 | +1.45% | 1.85 | 33 |
+| [03](challenges/challenge_03/README.md) | 2026-12-18 | +1.38% | 2.04 | 43 |
+| [04](challenges/challenge_04/README.md) | 2026-12-19 | −0.88% | −1.04 | 71 |
+| [05](challenges/challenge_05/README.md) | 2026-12-20 | +0.32% | 0.62 | 58 |
+| [06](challenges/challenge_06/README.md) | 2026-12-21 | +3.17% | 2.21 | 82 |
+| [07](challenges/challenge_07/README.md) | 2026-12-22 | +1.52% | 2.29 | 63 |
+| [08](challenges/challenge_08/README.md) | 2026-12-23 | −2.95% | −0.63 | 97 |
+| [09](challenges/challenge_09/README.md) | 2026-12-24 | +3.69% | 5.01 | 76 |
+| [10](challenges/challenge_10/README.md) | 2026-12-25 | 0.00% | 0.01 | 165 |
+| [11](challenges/challenge_11/README.md) | 2026-12-26 | +2.13% | 2.64 | 22 |
+| [12](challenges/challenge_12/README.md) | 2026-12-27 | +3.24% | 4.01 | 86 |
+| [13](challenges/challenge_13/README.md) | 2026-12-28 | +1.21% | 2.23 | 47 |
+| [14](challenges/challenge_14/README.md) | 2026-12-29 | +7.94% | 6.60 | 112 |
+| [15](challenges/challenge_15/README.md) | 2026-12-30 | +3.07% | 4.04 | 128 |
+
+**[Practice](challenges/challenge_01/README.md)** was unscored. The team recorded +5.70%, Sharpe 2.09 and 79 completed trades.
+
+The figures above come from the team’s qualifier website summary. Dates identify website challenges. A weekend challenge can open on the following trading day in the simulation. Each guide distinguishes the team result from historical replays. The website alone cannot identify the exact bot revision that traded.
 
 For a closer look at signal contribution, see [Challenge 15 attribution](challenges/challenge_15/ATTRIBUTION.md). The morning inventory and trade-policy pair contributed an estimated $15,310 during the 137 days with usable attribution records. The whole bot made $30,738.50 over 170 days.
 

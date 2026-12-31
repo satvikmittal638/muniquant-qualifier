@@ -4,6 +4,8 @@
 
 [Bot](my_bot.py) · [Portfolio study](research/final_backtest.py) · [Friday and moving-average checks](research/deep_sma_and_fri_check.py) · [Regime studies](research)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-23** · −2.95% return · Sharpe −0.63 · 97 completed trades
+
 ## Strategy
 
 The bot adds four exposure signals and a rolling weekday adjustment. A positive exposure buys the instrument. Negative exposure sells it.

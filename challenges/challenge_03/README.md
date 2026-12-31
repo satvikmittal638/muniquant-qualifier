@@ -4,6 +4,10 @@
 
 [Selected policy](bot/adaptive.py) · [Base timing](bot/rules.py) · [Runner](bot/live.py) · [Review](review/review.py)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-18** · +1.38% return · Sharpe 2.04 · 43 completed trades
+
+Team equity rose by $13,817.
+
 ## Strategy
 
 At the open, sum signed counts separately for MACRO and TRADE_POLICY across after-close and pre-open news. Add each category’s sign. If the sum is nonnegative, add one long vote each for negative pre-open PRODUCTION and positive after-close GEOPOLITICS.
@@ -15,8 +19,6 @@ Limit the daily position to two lots, or one if the last 120 hourly returns have
 ## Evidence and limits
 
 The calendar filter was inactive at launch. The 18 trades with agreement between both core categories contributed $14,951.50. The 12 trades with one core vote earned $3,453.25. The 13 trades initiated by rare headlines alone lost $4,587.75. Inspect attribution by group before interpreting the aggregate result.
-
-**Simulator result** · Equity rose by $13,817 (+1.38%). Reported Sharpe was 2.04 with 43 completed trades.
 
 ## Offline review
 

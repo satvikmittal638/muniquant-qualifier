@@ -4,6 +4,8 @@
 
 [Bot](my_bot.py) · [Replay](backtest.py) · [Strength audit](strength_audit.py) · [Placebo tests](placebo.py) · [Residual checks](verify_residuals.py)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-27** · +3.24% return · Sharpe 4.01 · 86 completed trades
+
 ## Strategy
 
 Tuesday’s forecast adds +30 bp if positive pre-open SUPPLY_DISRUPTION is present and −120 bp otherwise. Wednesday starts with the production forecast alone. From 09:00, a negative intraday ANALYST_RESEARCH story that has yet to arrive becomes progressively less likely. The bot can buy up to two lots while waiting. On arrival it applies a negative adjustment over the remaining bars, with an additional −40 bp in the final hour.
@@ -13,8 +15,6 @@ For production, encode a missing negative pre-open item as −0.30 and a present
 ## Evidence and limits
 
 The production relationship changed sign late in the history. The fitted coefficient can adapt, but it will lag an abrupt change. The full-history replay of the live settings returned +45.87% with one clip per bar and +46.62% with two. These fills are assumptions. The original 120-day half-life scenario is a comparator.
-
-**Simulator result** · The simulator reported +3.24%, annualized Sharpe 4.01 and 86 completed trades.
 
 ## Offline review
 

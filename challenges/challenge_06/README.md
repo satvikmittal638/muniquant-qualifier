@@ -4,6 +4,10 @@
 
 [Daily bot](my_bot.py) · [Second revision](my_bot_v2.py) · [Daily replay](backtest.py) · [v2 checks](research/verify_v2.py)
 
+**[Team result](../../README.md#recorded-simulator-results) · 2026-12-21** · +3.17% return · Sharpe 2.21 · 82 completed trades
+
+The team summary does not distinguish between the daily rule and the v2 extension.
+
 ## Strategy
 
 Tag a negative after-close TRADE_POLICY headline of strength at least 0.60 on Monday, Tuesday or Wednesday. Trade it two trading days later. For the daily strategy Monday and Tuesday stay flat.
