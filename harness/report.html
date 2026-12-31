@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; img-src data: blob:; font-src data:">
+<title>muniQuant · Research review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#172c3d;font:15px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1340px;margin:auto;padding:22px 4%}header{background:#122c3d;color:white}
+header>div,nav,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header b{font-size:21px;letter-spacing:-.6px}nav{font-size:14px}nav a{color:#cae9ec;text-decoration:none}
+h1,h2,h3,p{margin:0}h1{font-size:36px;letter-spacing:-1.3px}h2{font-size:23px;letter-spacing:-.6px}
+h3{font-size:16px}p,small,label{color:#506576}small{font-size:13px}.kicker{color:#00716e;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:750}
+section{padding:18px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.card,.metrics{background:#fff;border:1px solid #d8e1e5;border-radius:12px;padding:18px;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin:16px 0}.metrics b{display:block;font-size:22px;letter-spacing:-.6px}
+.plot{height:295px;margin-top:10px}.wide{grid-column:1/-1}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;white-space:nowrap;padding:10px 9px;border-bottom:1px solid #e6ecef}th{color:#536a77;font-weight:600}
+th:first-child,td:first-child,td:last-child{text-align:left}tr.active{background:#e2f4f1}tbody tr{cursor:pointer}
+button,select{font:inherit;font-size:14px;border:1px solid #b4c6ce;background:white;border-radius:7px;padding:8px;color:inherit;max-width:100%}
+label{display:flex;align-items:center;gap:7px}button{cursor:pointer}summary{cursor:pointer;color:#006765}
+.metrics span{font-size:12px;color:#536a77}.controls{justify-content:start;margin:12px 0}.row{margin-bottom:12px}
+.good{color:#006c65}.warn{color:#a14b23}.note{padding:12px 15px;border-left:3px solid #138379;background:#e6f2f0;margin:12px 0}
+@media(max-width:790px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:29px}.card{padding:12px}header>div{padding:16px}nav{font-size:12px}}
+</style><script>/*PLOTLY*/</script></head>
+<body><header><div><b>muniQuant / Research</b><nav><a href="#selection">Selection</a><a href="#validation">Validation</a><a href="#market">Market</a><a href="#replay">Final replay</a><a href="#data">Data</a></nav></div></header>
+<main>
+<section id="selection"><div class="kicker" id="context"></div><h1 id="decision"></h1><p id="why"></p>
+<div class="metrics" id="summary"></div><div class="note" id="checks"></div></section>
+<section id="validation"><div class="row"><h2>Development results</h2><small>170 days per block · All costs included</small></div>
+<div class="controls"><label>Family <select id="family"><option value="">All rules</option><option value="N">News</option><option value="C">Clock</option><option value="P">Price</option><option value="X">Interactions</option></select></label>
+<label>Rule <select id="rule"></select></label><label>Scenario <select id="scenario"></select></label><label>Block <select id="block"></select></label></div>
+<div class="grid"><div class="card"><h3>Hourly Sharpe by rule and block</h3><div class="plot" id="heat"></div></div>
+<div class="card"><h3 id="ruleTitle"></h3><p id="evidence"></p><div class="plot" id="bar" style="height:210px"></div></div></div>
+<div class="metrics" id="diagnostics"></div><p id="inference"></p>
+<div class="card scroll"><table><thead><tr><th>Rule</th><th>Median SR</th><th>Recent</th><th>Stress</th><th>Worst</th><th>Min trades</th><th>8+ share</th><th>Selection</th></tr></thead><tbody id="ranking"></tbody></table></div>
+<div class="grid"><div class="card"><h3>Rolling Sharpe · overlapping windows</h3><div class="plot" id="rolling"></div></div><div class="card"><h3>Holding period sensitivity · Sharpe by block</h3><div class="plot" id="neighbours"></div></div></div>
+<p id="stability"></p><div class="note" id="rulechecks"></div></section>
+<section id="market"><h2>Historical evidence</h2><p id="sample"></p>
+<div class="grid"><div class="card"><h3>Daily close · USD per tonne</h3><div class="plot" id="daily"></div></div>
+<div class="card"><h3>Hourly returns · bp</h3><div class="plot" id="hist"></div></div>
+<div class="card"><h3>Weekday × hour · mean move in bp</h3><div class="plot" id="clock"></div></div>
+<div class="card"><h3>Average move and news by hour</h3><div class="plot" id="hourly"></div></div>
+<div class="card"><h3>Rolling 20-day volatility · bp per bar</h3><div class="plot" id="vol"></div></div>
+<div class="card"><h3>Volume and average spread by hour</h3><div class="plot" id="liquidity"></div></div>
+<div class="card"><h3>Forward move by feature bin · bp</h3><div class="controls"><select id="feature" aria-label="Feature"></select><label>Bars <select id="delay"></select></label></div><div class="plot" id="quantile"></div><small>Ordered from low to high. Ties can reduce the number of bins.</small></div>
+<div class="card"><h3>Move by news topic and prior volatility · bp</h3><div class="plot" id="interaction"></div></div>
+<div class="card"><h3>Headline counts by topic</h3><div class="plot" id="counts"></div></div>
+<div class="card"><h3>News strength · counts by tenths</h3><div class="plot" id="strengths"></div></div>
+<div class="card wide"><h3>Last 240 development bars · eligible headline counts</h3><div class="plot" id="candles"></div></div>
+<div class="card"><h3>News response · cumulative bp from entry</h3><div class="controls"><select aria-label="Event" id="event"></select><label>Bars <select id="horizon"></select></label></div><div class="plot" id="curve"></div><small id="curveNote"></small></div>
+<div class="card"><h3>Topic co-occurrence · distinct bars</h3><div class="plot" id="pairs"></div></div>
+<div class="card"><h3>Return autocorrelation · trading bars</h3><div class="plot" id="acf"></div></div>
+<div class="card"><h3>Distribution change · recent vs earlier</h3><div class="plot" id="psi"></div><small id="drift"></small></div></div></section>
+<section id="replay"><h2>Reserved session</h2><p id="final"></p>
+<div class="grid"><div class="card wide"><h3>Account equity · USD vs one lot long</h3><div id="equity" class="plot"></div></div>
+<div class="card"><h3>Drawdown · %</h3><div id="dd" class="plot"></div></div><div class="card"><h3>Net position · lots</h3><div id="position" class="plot"></div></div></div></section>
+<section id="data"><h2>Supporting tables</h2><div id="exports" class="controls"></div><p id="run"></p></section>
+</main><script>
+const data=/*PAYLOAD*/;
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v;
+const num=(x,k=2)=>x==null?'—':Number(x).toFixed(k), pct=x=>num(100*x,0)+'%';
+const {manifest:m,scan:s,plan:p,inference:f,ranking:r,blocks:b,verification:v}=data;
+const palette=['#007d78','#d1713c','#345a91','#8c5080'], hours=Array.from({length:12},(_,i)=>8+i);
+function options(id,list){$(id).replaceChildren(...list.map(k=>new Option(k,k)))}
+function metrics(id,items){
+ $(id).replaceChildren(...items.map(([title,val])=>{const cell=document.createElement('div');
+ const h=document.createElement('span'),value=document.createElement('b');h.textContent=title;value.textContent=val;cell.append(h,value);return cell}))
+}
+function chart(id,traces,extra={}){
+ Plotly.react(id,traces,{margin:{l:52,t:12,r:26,b:38},colorway:palette,showlegend:traces.length>1,
+ legend:{orientation:'h',y:1.16},font:{family:'system-ui',size:11,color:'#445d6c'},
+ xaxis:{gridcolor:'#edf1f2'},yaxis:{gridcolor:'#edf1f2'},...extra},
+ {displayModeBar:false,responsive:true,scrollZoom:false})
+}
+const line=(name,y,x)=>({name,x,y,type:'scatter',mode:'lines',line:{width:1.8}});
+const heat=(x,y,z)=>({x,y,z,type:'heatmap',colorscale:[[0,'#bd5836'],[.5,'#f8f8f4'],[1,'#007873']],zmid:0,hoverongaps:false});
+put('context',m.challenge+' / '+m.profile+' · offline evaluation');
+put('decision',p.rule==='flat'?'Stay flat':'Selected '+p.rule+' · '+p.description);
+put('why',p.reason+'. '+(p.rule==='flat'?'A flat session earns zero points. ':'')+'Review '+r.slice(0,3).map(q=>q.rule).join(', ')+' in the development table.');
+metrics('summary',[['Reserved Sharpe',num(p.final.sharpe)],['Completed trades',p.final.trades],['Trade factor',pct(p.final.trade_factor)],['Round-trip hurdle','5 bp'],['Local budget left',m.remaining==null?'Unbounded':num(m.remaining/60,1)+' min']]);
+const gates=v.gates||{};
+put('checks',(v.offline_gates_passed?'Offline checks passed · server preflight required':'Orders disabled')+'   /   Replay '+(gates.replay?'passed · p95 '+num(v.p95_ms)+' ms':'unverified')+'   /   Prefix invariance '+(gates.prefix?'passed':'unverified')+'   /   Clean and faulted feeds '+(gates.mock?'passed':'unverified')+'   /   Client '+(gates.client?'matched':'unverified')+'   /   '+data.audit.pending+' pending headlines');
+options('scenario',['base','double_fee','lag_1h','stress','outage']);
+const folds=f.choices.map((_,i)=>i+1);
+options('block',folds);
+function update(){
+ const group=r.filter(q=>q.rule.startsWith($('family').value)),rule=$('rule').value;
+ const q=r.find(q=>q.rule===rule),scenario=$('scenario').value,i=Number($('block').value)-1;
+ const values=(name,mode)=>b.filter(z=>z.rule===name&&z.scenario===mode);
+ const get=(name,mode)=>values(name,mode).map(z=>z.sharpe);
+ chart('heat',[heat(folds,group.map(q=>q.rule),group.map(q=>get(q.rule,scenario)))]);
+ put('ruleTitle',rule+' · '+data.titles[rule]);
+ const detail=values(rule,scenario)[i];
+ put('evidence','Block '+(i+1)+' · '+detail.trades+' trades · '+num(detail.fees)+' USD costs · '+num(detail.return_pct)+'% net · '+num(detail.drawdown_pct)+'% max drawdown');
+ chart('bar',[{type:'bar',x:folds,y:get(rule,scenario),name:'Sharpe',marker:{color:folds.map(t=>t===i+1?palette[1]:palette[0])}}]);
+ metrics('diagnostics',[['Deflated Sharpe probability',num(q.dsr)],['Effective trials · clusters',f.effective.clusters],['Selection PBO',num(f.overfit?.pbo)],['Minimum hours',num(q.min_hours,0)],['Neighbour ratio',num(q.plateau)]]);
+ put('inference','Sharpe difference vs one lot long · paired 95% interval ['+q.interval.map(t=>num(t)).join(', ')+'] · BY-adjusted p '+num(q.by,3)+'. A dash indicates an undefined or skipped statistic.');
+ $('ranking').replaceChildren(...group.map(x=>{
+ const tr=document.createElement('tr');if(x.rule===rule)tr.className='active';
+ for(const val of [x.rule+' · '+data.titles[x.rule],num(x.median),num(x.recent),num(x.stress),num(x.min_sr),x.min_trades,pct(x.coverage),x.reasons.join(', ')||'Shortlist']){
+ const td=document.createElement('td');td.textContent=val;tr.append(td)}
+ tr.onclick=()=>{$('rule').value=x.rule;update()};return tr}));
+ chart('rolling',group.map(t=>line(t.rule,t.rolling.fan)));
+ const shifts=Object.keys(q.neighbours).map(Number).concat(0).sort((a,b)=>a-b);
+ chart('neighbours',[heat(folds,shifts.map(x=>'Δ '+x),shifts.map(k=>k===0?get(rule,'base'):values(rule,'neighbour').filter(z=>z.shift===k).map(z=>z.sharpe)))]);
+ put('stability','Rolling windows advance 20 days. '+rule+' had fewer than eight trades in '+pct(q.rolling.below_eight)+' of windows. Median Sharpe '+num(q.rolling.median)+'. Worst drawdown '+num(q.rolling.worst_dd)+'%.');
+ put('rulechecks','Advisory checks for '+rule+' · '+Object.entries(q.advisory).map(([key,ok])=>key+' '+(ok?'passed':'failed')).join(' · ')+'. Early Sharpe '+num(q.segments.early.sharpe)+', recent 340 days '+num(q.segments.last340.sharpe)+'. Decision based on '+(q.reasons.join(', ')||'selection criteria passed')+'.');
+}
+function family(){options('rule',r.filter(x=>x.rule.startsWith($('family').value)).map(x=>x.rule));update()}
+$('family').onchange=family;for(const id of ['rule','scenario','block'])$(id).onchange=update;family();
+put('sample',s.n.toLocaleString()+' bars through '+s.end+'. The reserved block is excluded.');
+chart('daily',[line('Close',s.daily,s.dates)]);
+chart('hist',[{type:'histogram',x:s.returns,nbinsx:90}]);
+chart('clock',[{...heat(hours,['Mon','Tue','Wed','Thu','Fri'],s.calendar.mean),customdata:s.calendar.count,hovertemplate:'%{y} %{x}:00 · %{z:.2f} bp · n=%{customdata}<extra></extra>'}]);
+chart('hourly',[{type:'bar',x:hours,y:s.hour.abs_bp,name:'Absolute bp'},{...line('Headlines',s.hour.news,hours),yaxis:'y2'}],{yaxis2:{overlaying:'y',side:'right',showgrid:false}});
+const sample=s.sample;
+chart('candles',[{type:'candlestick',x:sample.timestamp,open:sample.open,high:sample.high,low:sample.low,close:sample.close,name:'Price',increasing:{line:{color:palette[0]}},decreasing:{line:{color:palette[1]}}},{type:'bar',x:sample.timestamp,y:sample.news,yaxis:'y2',name:'News'}],{xaxis:{type:'category',nticks:8,rangeslider:{visible:false}},yaxis:{domain:[.24,1]},yaxis2:{domain:[0,.2]},margin:{l:50,r:20,b:75,t:16}});
+options('event',Object.keys(s.curves));options('horizon',[36,24,12,6,3,1]);
+function curve(){const c=s.curves[$('event').value];if(!c)return;
+ const len=Number($('horizon').value)+4,x=Array.from({length:len},(_,i)=>i-3);
+ chart('curve',[{...line('Lower',c.bounds[0].slice(0,len),x),line:{width:0}},{...line('Upper',c.bounds[1].slice(0,len),x),fill:'tonexty',fillcolor:'#d3e8e9',line:{width:0}},line('Mean',c.mean.slice(0,len),x)],{showlegend:false});
+ put('curveNote',c.n+' distinct bars · 95% weekly bootstrap band · offsets in trading bars')}
+$('event').onchange=curve;$('horizon').onchange=curve;curve();
+const topics=s.topics.map(t=>t.toLowerCase().replaceAll('_',' '));
+chart('vol',[line('Standard deviation',s.vol,s.dates)]);
+chart('liquidity',[{type:'bar',x:hours,y:s.hour.volume,name:'Lots'},{...line('Spread USD',s.hour.spread,hours),yaxis:'y2'}],{yaxis2:{overlaying:'y',side:'right',showgrid:false}});
+options('feature',Object.keys(s.bins));options('delay',[1,3,6,12,24,60]);
+function quantiles(){const bins=s.bins[$('feature').value],k=$('delay').value;
+chart('quantile',[{type:'bar',x:bins.means[k].map((_,i)=>i+1),y:bins.means[k],customdata:bins.counts[k],hovertemplate:'Bin %{x} · %{y:.2f} bp · n=%{customdata}<extra></extra>'}])}
+$('feature').onchange=quantiles;$('delay').onchange=quantiles;quantiles();
+const leftMargin={l:140,t:16,r:22,b:45};
+chart('interaction',[heat(['Low','Medium','High'],topics,s.topics.map(k=>s.interaction[k]))],{margin:leftMargin});
+chart('strengths',[{...heat(Array.from({length:10},(_,i)=>i/10),topics,s.strengths),colorscale:'Teal'}],{margin:leftMargin});
+chart('counts',['positive','negative'].map(k=>({type:'bar',x:s.topic_counts[k],y:topics,orientation:'h',name:k})),{barmode:'stack',margin:leftMargin});
+chart('pairs',[{...heat(topics,topics,s.pairs),colorscale:'Teal'}],{margin:{l:125,b:110,r:20,t:5}});
+chart('acf',[line('Return',Object.values(s.acf).map(x=>x[0]),Object.keys(s.acf)),line('Magnitude',Object.values(s.acf).map(x=>x[1]),Object.keys(s.acf))]);
+chart('psi',[{x:Object.keys(s.drift.features),y:Object.values(s.drift.features).map(t=>t.psi),type:'bar'}]);
+put('drift','Time classifier AUC '+num(s.drift.auc)+' · Flags: '+(s.drift.flags.join(', ')||'none'));
+const e=data.equity;
+put('final','Locked rule '+p.evaluated+' · '+e.account.length+' hourly returns · '+num(p.final.return_pct)+'% net · '+num(p.final.fees)+' USD in fees.');
+chart('equity',[line('Evaluated rule',e.account),line('One lot long',e.price.map((v,i)=>i?1e6+25*(v-e.price[0]*1.00025):1e6))]);
+chart('dd',[{...line('Drawdown',e.drawdown),fill:'tozeroy'}]);chart('position',[line('Lots',e.position)]);
+for(const [name,text] of Object.entries(data.tables)){
+ const btn=document.createElement('button');btn.textContent=name+'.csv';btn.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('exports').append(btn)}
+put('run','Plan '+p.id.slice(0,16)+' · seed '+m.seed+' · '+m.profile+' · '+m.challenge);
+</script></body></html>

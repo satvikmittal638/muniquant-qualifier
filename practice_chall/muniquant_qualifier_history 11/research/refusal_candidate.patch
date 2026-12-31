@@ -1,0 +1,48 @@
+--- a/my_bot.py
++++ b/my_bot.py
+@@ -10,7 +10,7 @@
+ from collections import deque
+ from pathlib import Path
+ 
+-from muniquant_client import APIError, Client, LOT_T, Unauthorized
++from muniquant_client import APIError, Client, LOT_T, Rejected, Unauthorized
+ 
+ USE_EXAMPLES = False
+ SERVER = "https://qualifier.muniquant.org"
+@@ -127,6 +127,8 @@
+         anchor = None
+         offset = None
+         uncertain = False
++        limited_day = None
++        entry_limit = MAX_LOTS
+         for msg in c.stream():
+             kind = msg.get("type")
+             if round_id and msg.get("round") and msg["round"] != round_id:
+@@ -166,6 +168,9 @@
+                     position, equity, net = account(c)
+                     anchor = mid
+                     uncertain = False
++                if limited_day != strategy.day:
++                    limited_day, entry_limit = strategy.day, MAX_LOTS
++                target = max(target, -entry_limit)
+                 if position == target:
+                     continue
+                 if offset is not None and msg.get("ts") and time.monotonic() - offset - msg["ts"] > 0.4:
+@@ -175,7 +180,16 @@
+                 side = "buy" if delta > 0 else "sell"
+                 uncertain = True
+                 qty = min(abs(delta), MAX_LOTS)
+-                c.order(side, qty)
++                try:
++                    c.order(side, qty)
++                except Rejected:
++                    # A 422 leaves the position unchanged. Only step down a new
++                    # short. Never weaken a cover or assume a lost reply failed.
++                    if side == "sell" and target < position <= 0:
++                        entry_limit = abs(target) - 1
++                        print(f"Sell refused, day limit now {entry_limit} lots.")
++                        continue
++                    raise
+                 position, equity, net = account(c)
+                 anchor = mid
+                 uncertain = False

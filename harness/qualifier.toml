@@ -1,0 +1,35 @@
+[market]
+profile = "qualifier-2026-12"
+capital = 1000000
+lot = 25
+position_limit = 20
+max_clip = 5
+gross_cap = 1.0
+max_actions_per_sec = 5
+reserve = 1
+fee = 2.5
+days = 170
+hours = 12
+seconds = 0.5
+minimum = 8
+
+[research]
+sprint = ["N1", "C1", "P1", "X1"]
+min_training_days = 120
+min_support = 20
+ridge = 50
+max_pairs = 24
+coverage = 0.75
+purge = 60
+embargo = 0.01
+dsr = 0.95
+pbo = 0.25
+plateau = 0.75
+profitable = 0.8
+full_draws = 1000
+sprint_draws = 250
+[sizing]
+max_lots = 1
+exposure = 1.0
+floor_bp = 5
+hysteresis = 0.65

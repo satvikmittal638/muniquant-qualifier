@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; img-src data: blob:">
+<title>Dec18-Pair | Private validation report</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f4f1;color:#142e3b;font:15px/1.55 -apple-system,BlinkMacSystemFont,sans-serif;margin:0}
+main,header>div{width:min(1150px,94%);margin:auto}header{background:#102f40;color:white;padding:30px 0 32px}
+h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;line-height:1.1;margin:14px 0}
+header p{color:#d4e6e9;max-width:790px;margin:0}small,.label{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:650;color:#187766}header small{color:#96dbcb}
+main{padding:24px 0 60px}section,.cards{background:white;border:1px solid #d9e2dd;border-radius:14px;padding:22px;margin-bottom:18px}
+.cards,.split,.row{display:flex;gap:14px;flex-wrap:wrap}.cards>div{flex:1;min-width:130px}
+.cards b{display:block;font-size:26px;letter-spacing:-.8px}.split>section{flex:1;min-width:min(400px,100%)}.row{align-items:center;justify-content:space-between}
+h2,h3{letter-spacing:-.5px;margin:0}h2{font-size:22px}p{margin:8px 0;color:#445c65}select{font:inherit;background:#f5faf9;color:inherit;border:1px solid #a4bbb5;border-radius:6px;padding:7px}
+.plot{height:290px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:right;white-space:nowrap;padding:9px;border-bottom:1px solid #e4ebea}th:first-child,td:first-child{text-align:left}th{color:#4a6872}tr.selected{background:#e1f6ef;font-weight:600}
+.warning{background:#fff5df;border-left:4px solid #c98823;padding:13px 16px;color:#70521c}.muted{font-size:13px;color:#536a72}
+</style><script>/*VENDOR*/</script></head>
+<body><header><div><small>muniQuant &nbsp; / &nbsp; 18 December 2026 &nbsp; / &nbsp; private historical test</small>
+<h1>Two headlines, two entry times</h1><p>When MACRO and TRADE_POLICY agree at the open, take one lot in their direction at 09:00, increase to two lots at 14:00 and close at 20:00. Conflicting or missing votes keep the account flat.</p></div></header>
+<main><div class="cards" id="cards"></div>
+<section><small>01 &nbsp; Reserved 170 days</small><div class="row"><h2>Only the staged entry passed all four scenarios</h2><select id="scenario" aria-label="Scenario"></select></div>
+<p>Selection order was fixed before evaluating this block. A candidate needed positive net profit and at least eight completed trades in each scenario across all seven development blocks and the reserved block.</p>
+<div class="scroll"><table><thead><tr><th>Candidate in priority order</th><th>Net USD</th><th>Sharpe</th><th>Wins / trades</th><th>Max drawdown</th><th>Net less best 3</th></tr></thead><tbody id="test"></tbody></table></div>
+<p id="scenarioNote" class="muted"></p><div class="warning">The selected rule made money on the held-out block, but 19 trades leave considerable uncertainty. A five-day block bootstrap gives a 95% Sharpe interval of −0.70 to +3.90. Future profitability remains uncertain.</div></section>
+<section><div class="row"><h2>Reserved path at standard fees</h2><select id="candidate" aria-label="Candidate"></select></div>
+<p>Hourly marks include costs. Each strategy starts with $1 million. The top cards always describe the selected strategy at standard fees.</p><div class="plot" id="equity"></div><div class="plot" style="height:160px" id="lots"></div></section>
+<div class="split"><section><small>02 &nbsp; Development</small><h2>Seven consecutive 170-day sessions</h2>
+<div class="plot" id="fold"></div><p>The news strategy earned a positive net return in all seven blocks, with 155 total trades. The combined stress test doubles both trading costs and adds one hour of execution delay.</p></section>
+<section><small>03 &nbsp; Rejected pattern</small><h2>Why the best historical average lost</h2><div id="break" class="plot"></div>
+<p>The Tuesday production and Wednesday geopolitics signals generated large early gains. Both recent development blocks lost money. The rule was excluded before the final test.</p></section></div>
+<section><small>04 &nbsp; Uncertainty</small><h2>How much evidence is there?</h2>
+<p id="controls"></p><p id="perm"></p><p>Randomisation keeps the weekday, block and number of long and short events fixed and shuffles their dates 10,000 times. This diagnostic charges an ordinary exit even on the last day. It tests event timing under that specific null assumption.</p>
+<p>The development data was used to discover the pattern. Adjusted tests cover the 45 recorded variants, excluding earlier exploratory feature searches. The three finalists share the same news signal. The reserved block was used once for a pass or fail decision.</p></section>
+<section><small>05 &nbsp; Audit</small><h2>All development candidates</h2><p>Sharpe uses all hourly returns, including zero-return hours, and sample standard deviation. Figures are annualised by √3024. Raw values are shown before the scoring cap.</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Sharpe</th><th>Last two</th><th>Positive folds</th><th>Min trades</th><th>Avg return</th></tr></thead><tbody id="trials"></tbody></table></div></section>
+<p class="muted">Private team research. Prices are simulated. Every 25-tonne lot pays 2.5 basis points per side, with free settlement at the final mid. This report contains historical results only.</p></main>
+<script>
+const d=/*DATA*/,el=id=>document.getElementById(id),num=x=>x==null?'—':Number(x).toFixed(2),usd=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const names={staged:'Staged news',pair_14:'Afternoon news','mix_revert_3_1.5_1':'Price reversal + staged news'},rules=['mix_revert_3_1.5_1','staged','pair_14'];
+const blue='#245273',teal='#087d6d',orange='#c47735';
+const sub=(k,sc)=>d.rows.filter(t=>t.rule===k&&t.scenario===sc),base=sub('staged','base').at(-1);
+const cell=(a,b)=>'<div><small>'+a+'</small><b>'+b+'</b></div>';
+el('cards').innerHTML=cell('Test profit',usd(base.pnl))+cell('Return',num(base.pnl/10000)+'%')+cell('Sharpe',num(base.sharpe))+cell('Win rate',num(100*base.wins/base.trades)+'%')+cell('Max drawdown',num(base.drawdown_pct)+'%');
+const opt=(id,map)=>{for(const [k,v] of Object.entries(map))el(id).add(new Option(v,k))};
+const row=(k,cells)=>'<tr class="'+(k==='staged'?'selected':'')+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const plot=(id,data,layout={})=>Plotly.react(id,data,{margin:{l:65,t:16,r:20,b:46},font:{family:'system-ui',size:11,color:'#405761'},showlegend:false,yaxis:{gridcolor:'#ebefed'},...layout},{displayModeBar:false,responsive:true});
+opt('scenario',{base:'Standard',fees:'Double fees',delay:'One-hour delay',stress:'Double fees + delay'});opt('candidate',names);
+function update(){
+const sc=el('scenario').value;
+el('test').innerHTML=rules.map(k=>{const t=sub(k,sc).at(-1);return row(k,[names[k],usd(t.pnl),num(t.sharpe),t.wins+' / '+t.trades,num(t.drawdown_pct)+'%',usd(t.without_best3)])}).join('');
+el('scenarioNote').textContent='Assumptions for this table · '+(['fees','stress'].includes(sc)?'5':'2.5')+' bp per side · '+(['delay','stress'].includes(sc)?'one bar late':'on time');
+}
+function curve(){const s=d.series[el('candidate').value],t=s.pnl.map((_,i)=>d.days[Math.floor(i/12)]+' '+String(i%12+8).padStart(2,'0')+':00');
+for(const [id,y,c] of [['equity',s.pnl,teal],['lots',s.q,blue]])plot(id,[{y,type:'scatter',mode:'lines',line:{color:c,width:1.5},text:t,hovertemplate:'%{text} · %{y:.2f}<extra></extra>'}],{xaxis:{tickvals:[0,480,960,1440,1920],ticktext:[0,40,80,120,160].map(v=>d.days[v])},yaxis:{title:{text:id==='lots'?'Lots':'Net USD'},gridcolor:'#ebefed'}})}
+el('scenario').onchange=update;el('candidate').onchange=curve;update();curve();
+const bar=(name,k,s,color)=>({type:'bar',name,x:[1,2,3,4,5,6,7],y:sub(k,s).slice(0,7).map(t=>t.sharpe),marker:{color}});
+const layout={showlegend:true,legend:{orientation:'h',y:-.14},yaxis:{gridcolor:'#ebefed',title:{text:'Sharpe'}}};
+plot('fold',[bar('Standard','staged','base',teal),bar('Stress','staged','stress',blue)],layout);
+plot('break',[bar('Weekday','weekday','base',orange),bar('Staged','staged','base',teal)],layout);
+el('trials').innerHTML=d.trials.map(x=>row(x.rule,[names[x.rule]||x.rule,num(x.sr),num(x.last2),x.positive+'/7',x.min_trades,num(x.mean_pct)+'%'])).join('');
+el('controls').textContent='Staged news earned a development Sharpe of 2.23, compared with 0.15 on isolated headlines and 0.19 for one lot held long. The five-day bootstrap interval was 1.43 to 3.04. In 100 simulated outages on the reserved period, the 5th percentile was '+num(d.sel.holdout.staged.outage_sr_quantiles[0])+'.';
+el('perm').textContent='The fraction of shuffled paths matching or beating the staged rule was '+(100*d.perm.development.p).toFixed(2)+'% in development and '+(100*d.perm.test.p).toFixed(2)+'% on the reserved period.';
+</script></body></html>
