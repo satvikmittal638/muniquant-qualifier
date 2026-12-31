@@ -8,7 +8,7 @@
 !*.patch
 !/.gitignore
 !/harness/report.html
-!/challenges/03/chall3_bot/template.html
+!/challenges/challenge_03/bot/template.html
 !/api-guide/raw/market.json
 .git/
 .venv/
@@ -25,4 +25,3 @@ venv/
 rounds/
 **/secrets/
 **/AI_BOT_GUIDE.md
-/practice_chall/*/README.md

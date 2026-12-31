@@ -3,10 +3,10 @@ from itertools import product
 import numpy as np
 import pytest
 
-from chall4_lab.links import links
-from chall4_lab.policy import RULE, Policy, opening
-from chall4_lab.replay import parity
-from chall4_lab.tapes import books
+from challenges.challenge_04.lab.links import links
+from challenges.challenge_04.lab.policy import RULE, Policy, opening
+from challenges.challenge_04.lab.replay import parity
+from challenges.challenge_04.lab.tapes import books
 
 
 def item(cat, positive=True, window="pre_open", when="2026-12-21 08:00"):
@@ -70,7 +70,7 @@ def test_energy_pair_has_one_vote():
 
 
 def test_advance_cutoff():
-    from chall4_lab.forecast import features, trading
+    from challenges.challenge_04.lab.forecast import features, trading
 
     b, n, f, _ = books()["Challenge 4"]
     i = 1199

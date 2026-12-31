@@ -5,8 +5,8 @@ from unittest.mock import Mock
 import pandas as pd
 import pytest
 
-from chall3_bot import live
-from chall3_bot.context import RULE, ContextPolicy, opening_vote
+from challenges.challenge_03.bot import live
+from challenges.challenge_03.bot.context import RULE, ContextPolicy, opening_vote
 
 FIRST = "2026-12-18 08:00"
 

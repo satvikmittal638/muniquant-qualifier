@@ -6,20 +6,20 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from chall4_lab.tapes import view
+from challenges.challenge_04.lab.tapes import view
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "engine_study/results"
 SESSIONS = {
-    "C3": "chall3_bot/sessions/20261224T175115Z",
-    "C4": "chall4_lab/sessions/20261225T070052.849724Z",
+    "C3": "challenges/challenge_03/bot/sessions/20261224T175115Z",
+    "C4": "challenges/challenge_04/lab/sessions/20261225T070052.849724Z",
 }
 
 
 def load():
     market = {}
-    for key, ending in [("Practice", ""), ("C2", " 2"), ("C3", " 3"), ("C4", " 4")]:
-        path = ROOT / "practice_chall" / ("muniquant_qualifier_history" + ending)
+    for number, key in enumerate(("Practice", "C2", "C3", "C4"), start=1):
+        path = ROOT / "challenges" / f"challenge_{number:02d}"
         b, n, f, _ = view(path)
         assert len(f) * 12 == len(b) and (b.open.values[1:] == b.close.values[:-1]).all()
         market[key] = [(b, n, f)]

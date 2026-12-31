@@ -7,11 +7,12 @@
 Use the original challenge download you are entitled to access. Copy only the three data files to the matching directory next to the client. Leave the source files in place. A normal setup for the last round looks like this.
 
 ```text
-practice_chall/
-  muniquant_qualifier_history/       practice
-  muniquant_qualifier_history 2/     challenge 2
+challenges/
+  challenge_01/     practice
+  challenge_02/
+    bot/
   …
-  muniquant_qualifier_history 15/
+  challenge_15/
     prices_hourly.csv
     prices_daily.csv
     news.csv
@@ -20,7 +21,7 @@ practice_chall/
     backtest15.py
 ```
 
-The unnumbered folder is practice. Numbered folder names contain a space and an unpadded number. Quote paths in shell commands. Use a separate working directory for each round because many scripts import a sibling module called `my_bot`. Research scripts often write outputs beside their own source. The ignore rules exclude generated data.
+The original unnumbered package belongs in `challenges/challenge_01/`. Use two digits for every round. Place the CSVs beside each round’s README and client, even when the bot has its own subfolder. Use a separate working directory for each round because many scripts import a sibling module called `my_bot`. Research scripts often write outputs beside their own source. The ignore rules exclude generated data.
 
 | File | Role | Fields used by the shared loader |
 |---|---|---|
@@ -56,18 +57,18 @@ Run the [setup commands](../README.md#offline-setup) first. The shared pytest su
 | Challenge 14 | 6 | Local round folder |
 | Challenge 15 | 25 | Rebuild the feature screen first |
 
-The [fixture checks](../tests/conftest.py) list the files needed for each integration test. Preserve original validation records locally. Missing or stale approval files should never be replaced with mock evidence for an actual session.
+The [fixture checks](../tests/conftest.py) list the files needed for each integration test. Preserve original validation records locally. File hashes from a previous layout can become stale after moving imports or data paths. Keep such records with their original checkout. Missing or stale approval files should never be replaced with mock evidence for an actual session.
 
 With the relevant CSVs in place, run the round suites from the repository root.
 
 ```sh
 set -e
-for n in 7 9 10 11 12 13 14
+for n in 07 09 10 11 12 13 14
 do
-  (cd "practice_chall/muniquant_qualifier_history $n" && python -m unittest test_bot)
+  (cd "challenges/challenge_$n" && python -m unittest test_bot)
 done
 (
-  cd "practice_chall/muniquant_qualifier_history 15"
+  cd challenges/challenge_15
   python research15.py
   python -m unittest test_challenge15 test_research15
 )

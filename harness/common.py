@@ -13,7 +13,7 @@ import numpy as np
 PACKAGE = Path(__file__).resolve().parent
 ROOT = PACKAGE.parent
 ROUNDS = ROOT / "rounds"
-PRACTICE = ROOT / "practice_chall" / "muniquant_qualifier_history"
+PRACTICE = ROOT / "challenges/challenge_01"
 CLIENT = ROOT / "api-guide" / "raw" / "muniquant_client.py"
 CONFIG = tomllib.loads((PACKAGE / "qualifier.toml").read_text())
 MARKET = CONFIG["market"]

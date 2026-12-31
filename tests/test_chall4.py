@@ -4,8 +4,8 @@ import time
 
 import pytest
 
-from chall4_bot.my_bot import FIRST, run, seed, validate
-from chall4_bot.policy import Policy, opening
+from challenges.challenge_04.bot.my_bot import FIRST, run, seed, validate
+from challenges.challenge_04.bot.policy import Policy, opening
 from harness.clock import next_bar
 
 

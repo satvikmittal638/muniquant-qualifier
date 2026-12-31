@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from chall3_bot.news import RULE, NewsPolicy
+from challenges.challenge_03.bot.news import RULE, NewsPolicy
 
 FIRST = "2026-12-18 08:00"
 

@@ -145,8 +145,8 @@ def simulate(training, dates, counts, rng, paths=1, use_news=False):
 
 
 def simulate_test(data):
-    from chall4_lab.links import links
-    from chall4_lab.policy import RULE
+    from challenges.challenge_04.lab.links import links
+    from challenges.challenge_04.lab.policy import RULE
 
     training, (live, _, counts) = data["C4"]
     rows = []

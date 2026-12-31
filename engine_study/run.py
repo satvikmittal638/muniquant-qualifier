@@ -10,7 +10,7 @@ from .data import OUT, ROOT, keys, load, returns
 
 
 def boundary_items(label, first):
-    path = ROOT / "practice_chall" / ("muniquant_qualifier_history " + label[1:]) / "news.csv"
+    path = ROOT / "challenges" / f"challenge_{int(label[1:]):02d}" / "news.csv"
     raw = pd.read_csv(path, parse_dates=["timestamp", "tradable_from_bar"])
     return raw[raw.tradable_from_bar == first].copy()
 
@@ -173,9 +173,9 @@ def main():
     args = p.parse_args()
     OUT.mkdir(exist_ok=True)
     if args.generate_only:
-        from chall4_lab.tapes import view
+        from challenges.challenge_04.lab.tapes import view
 
-        bars, news, counts, _ = view(ROOT / "practice_chall/muniquant_qualifier_history 4")
+        bars, news, counts, _ = view(ROOT / "challenges/challenge_04")
         example((bars, news, counts), args.seed, args.inventory)
         return
     data = load()

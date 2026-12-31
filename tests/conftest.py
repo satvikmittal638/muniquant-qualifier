@@ -4,9 +4,9 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-HISTORY = ROOT / "practice_chall" / "muniquant_qualifier_history"
-C4 = HISTORY.with_name(HISTORY.name + " 4")
-PROOFS = ROOT / "chall4_bot" / "results"
+HISTORY = ROOT / "challenges/challenge_01"
+C4 = HISTORY.with_name("challenge_04")
+PROOFS = ROOT / "challenges/challenge_04/bot" / "results"
 
 
 def history(folder):

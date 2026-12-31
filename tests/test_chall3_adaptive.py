@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from chall3_bot.adaptive import RULE, AdaptivePolicy, weekday_signal
+from challenges.challenge_03.bot.adaptive import RULE, AdaptivePolicy, weekday_signal
 
 FIRST = "2026-12-18 08:00"
 

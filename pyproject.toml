@@ -19,10 +19,12 @@ research = ["matplotlib>=3.8,<4", "lightgbm>=4", "xgboost>=2"]
 mq = "harness.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["harness*"]
+include = ["harness*", "challenges", "challenges.challenge_0[2-5]*"]
+exclude = ["*.sessions*", "*.results*", "*.cache*", "*.artifacts*"]
 
 [tool.setuptools.package-data]
 harness = ["*.toml", "*.html"]
+"challenges.challenge_03.bot" = ["template.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
